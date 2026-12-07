@@ -8,8 +8,34 @@
     <a class="das-paper" href="https://doi.org/10.1016/j.buildenv.2023.111005">Read the paper <span aria-hidden="true">↗</span></a>
   </div>
 
+  <section id="das-deployment" style="margin:12px 0 34px;border:1px solid #dce6e4;border-radius:14px;overflow:hidden;scroll-margin-top:85px">
+    <iframe id="deployment-frame" title="Interactive 3D experiment deployment" src="{{ '/assets/das/deployment/index.html' | relative_url }}?v=deployment1" style="display:block;width:100%;height:740px;border:0"></iframe>
+  </section>
+  <script>
+  window.addEventListener('message',function(event){
+    var frame=document.getElementById('deployment-frame');
+    if(frame && event.origin===location.origin && event.source===frame.contentWindow && event.data && event.data.type==='das-deployment-height' && Number.isFinite(event.data.height)){
+      frame.style.height=Math.min(2000,Math.max(350,event.data.height))+'px';
+    }
+  });
+  </script>
+
+  <section class="das-block" aria-labelledby="das-compare-title">
+    <p class="das-kicker">01 / Explore the processing</p><h2 id="das-compare-title">From raw vibration to a visible passage.</h2>
+    <p>Compare the eight bandpass ranges in Fig. 4. Each view starts with the same raw recording; the sweep reveals the selected filtered signal.</p>
+    <div class="das-pair">
+      <div><label for="das-filter-a">Frequency range</label><select id="das-filter-a" aria-label="First frequency range"></select><video id="das-compare-a" playsinline muted preload="auto" poster="{{ '/assets/das/media/filter-0.png' | relative_url }}?v=paper8" aria-label="0.01–5 Hz filter revealed over raw data"><source src="{{ '/assets/das/media/filter-0.mp4' | relative_url }}?v=paper8" type="video/mp4"></video></div>
+      <div><label for="das-filter-b">Compare with</label><select id="das-filter-b" aria-label="Second frequency range"></select><video id="das-compare-b" playsinline muted preload="auto" poster="{{ '/assets/das/media/filter-5.png' | relative_url }}?v=paper8" aria-label="1–5 Hz filter revealed over raw data"><source src="{{ '/assets/das/media/filter-5.mp4' | relative_url }}?v=paper8" type="video/mp4"></video></div>
+    </div>
+    <div class="das-timeline"><button type="button" class="das-play" id="das-compare-play" disabled>Play ▶</button><label for="das-compare-time">Time</label><input id="das-compare-time" type="range" min="0" max="45.056" step="0.16" value="0" aria-label="Filter comparison time"><output id="das-compare-clock">0.0 / 45.1 s</output><span>4× replay</span></div>
+    <p id="das-compare-status" class="das-status" role="status">Loading comparison animations…</p>
+    <p class="das-scale"><span>Low</span><span class="das-gradient" aria-hidden="true"></span><span>High</span><span>Shared color reference across frequency bands</span></p>
+    <p class="das-note">Left of the sweep: filtered data. Right of the sweep: raw data. Colors show signal strength from the same recording, using a shared reference across frequency bands.</p>
+    <noscript><p>Frequency switching requires JavaScript. The walking animation can still be played below, and the original figures are available below.</p></noscript>
+  </section>
+
   <section class="das-block" aria-labelledby="das-explore-title">
-    <div class="das-section-heading"><div><p class="das-kicker">01 / Follow the signal</p><h2 id="das-explore-title">One fiber. Many sensing locations.</h2></div><span class="das-chip">Measured data · illustrative walker</span></div>
+    <div class="das-section-heading"><div><p class="das-kicker">02 / Follow the signal</p><h2 id="das-explore-title">One fiber. Many sensing locations.</h2></div><span class="das-chip">Measured data · illustrative walker</span></div>
     <p>Replay a passage and scrub through time to see how vibrations change along the fiber.</p>
     <div class="das-controls"><div class="das-scenes" role="group" aria-label="Walking passage"><button type="button" data-scene="forward" aria-pressed="true">Forward passage</button><button type="button" data-scene="reverse" aria-pressed="false">Reverse passage</button></div><span class="das-hint">Waveform from channel 63</span></div>
     <p class="das-event-key"><span aria-hidden="true"></span><strong>Existing event labels</strong><small>Orange dashed trace · outlined current position</small></p>
@@ -21,20 +47,6 @@
     <p id="das-media-status" class="das-status" role="status"></p>
     <p class="das-note">Dots along the fiber change color and size with the measured signal strength at each channel. The orange trace follows existing event labels. The walker’s gait is illustrative and is not synchronized to individual foot contacts.</p>
   </section>
-  <section class="das-block" aria-labelledby="das-compare-title">
-    <p class="das-kicker">02 / Explore the processing</p><h2 id="das-compare-title">From raw vibration to a visible passage.</h2>
-    <p>Compare the eight bandpass ranges in Fig. 4. Each view starts with the same raw recording; the sweep reveals the selected filtered signal.</p>
-    <div class="das-pair">
-      <div><label for="das-filter-a">Frequency range</label><select id="das-filter-a" aria-label="First frequency range"></select><video id="das-compare-a" playsinline muted preload="auto" poster="{{ '/assets/das/media/filter-0.png' | relative_url }}?v=paper8" aria-label="0.01–5 Hz filter revealed over raw data"><source src="{{ '/assets/das/media/filter-0.mp4' | relative_url }}?v=paper8" type="video/mp4"></video></div>
-      <div><label for="das-filter-b">Compare with</label><select id="das-filter-b" aria-label="Second frequency range"></select><video id="das-compare-b" playsinline muted preload="auto" poster="{{ '/assets/das/media/filter-5.png' | relative_url }}?v=paper8" aria-label="1–5 Hz filter revealed over raw data"><source src="{{ '/assets/das/media/filter-5.mp4' | relative_url }}?v=paper8" type="video/mp4"></video></div>
-    </div>
-    <div class="das-timeline"><button type="button" class="das-play" id="das-compare-play" disabled>Play ▶</button><label for="das-compare-time">Time</label><input id="das-compare-time" type="range" min="0" max="45.056" step="0.16" value="0" aria-label="Filter comparison time"><output id="das-compare-clock">0.0 / 45.1 s</output><span>4× replay</span></div>
-    <p id="das-compare-status" class="das-status" role="status">Loading comparison animations…</p>
-    <p class="das-scale"><span>Low</span><span class="das-gradient" aria-hidden="true"></span><span>High</span><span>Shared color reference across frequency bands</span></p>
-    <p class="das-note">Left of the sweep: filtered data. Right of the sweep: raw data. Colors show signal strength from the same recording, using a shared reference across frequency bands.</p>
-    <noscript><p>Frequency switching requires JavaScript. The walking animation can still be played above, and the original figures are available below.</p></noscript>
-  </section>
-
   <section class="das-block das-research" aria-labelledby="das-research-title">
     <p class="das-kicker">03 / From vibration to occupant tracking</p><h2 id="das-research-title">Learning patterns across time and space.</h2>
     <p>The study proposes a machine-learning method for footstep recognition using the spatial continuity and temporal dependence of vibration signals. Geophones serve as the benchmark for evaluating DAS. The comparison also examines sensing range, walking modes and walking velocity.</p>
