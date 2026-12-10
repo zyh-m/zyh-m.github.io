@@ -8,8 +8,6 @@ venue: University of Melbourne
 date: '2025-08-01'
 date_precision: month
 location: Melbourne, Australia
-thumbnail: /images/intelligent-built-environment-loop.png
-thumbnail_alt: Research overview illustration, not a presentation slide.
 ---
 
 Guest Speaker at University of Melbourne.
