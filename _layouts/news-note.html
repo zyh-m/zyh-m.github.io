@@ -1,0 +1,6 @@
+---
+layout: single
+---
+{% if page.location %}<p>{{ page.location }}</p>{% endif %}
+{% if page.cover_image %}<figure><img src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | escape }}">{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
+{{ content }}

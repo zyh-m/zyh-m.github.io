@@ -1,16 +1,21 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: Talks and presentations
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
+<link rel="stylesheet" href="{{ '/assets/css/research-lists.css' | relative_url }}">
+<p class="research-list__intro">Invited talks, professional workshops and conference presentations. Thumbnails show presentation figures or related research illustrations.</p>
+<div class="research-list">
 {% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+<article class="research-list__row">
+  <div>
+    <h2 class="research-list__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="research-list__meta">{{ post.type }} · {{ post.venue }}<br>{% if post.date_precision == 'month' %}{{ post.date | date: '%B %Y' }}{% else %}{{ post.date | date: '%d %B %Y' }}{% endif %}{% if post.location %} · {{ post.location }}{% endif %}</p>
+    <p class="research-list__links"><a href="{{ post.url | relative_url }}">View talk</a></p>
+  </div>
+  <a class="research-list__image" href="{{ post.url | relative_url }}" aria-label="View {{ post.title | escape }}"><img src="{{ post.thumbnail | relative_url }}" alt="{{ post.thumbnail_alt | escape }}" width="320" height="220" loading="lazy"></a>
+</article>
 {% endfor %}
+</div>
