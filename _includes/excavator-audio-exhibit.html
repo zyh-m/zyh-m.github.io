@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="/assets/excavator-audio/exhibit.css?v=20261211">
+<div class="exhibit">
+<div class="exhibit-topline"><a href="https://zyh-m.github.io/portfolio/">Portfolio</a><span>Research exhibit</span></div>
+
+<p class="intro">A short recording. A few reference sounds. Can listening help reveal what needs attention before an excavator starts work?</p>
+<div class="evidence-strip"><span>Real field recordings</span><span>Study: 4 fault categories + healthy</span><span>Few-shot learning</span></div>
+<nav aria-label="Explore the research" class="exhibit-tabs"><button aria-selected="true" data-panel="listen">Listen &amp; compare</button><button aria-selected="false" data-panel="method">How the method works</button><button aria-selected="false" data-panel="evidence">Evidence &amp; limits</button></nav>
+<section class="exhibit-panel" id="listen">
+<div class="section-heading"><div><h2>Start with the sound</h2><p>Explore one selected recording against three references. Follow the same moment in the waveform and Mel spectrogram.</p></div><span class="small-tag">Audio plays only on request</span></div>
+<p id="load-status" role="status">Loading verified recordings…</p>
+<div class="comparison">
+<article class="sound-panel query-panel">
+<div class="panel-heading"><h3>Query recording</h3><span class="small-tag">Label hidden</span></div>
+<div class="field-label">Featured recording</div><div class="featured-query" id="featured-query">Recording A · 4 seconds</div>
+<div class="audio-viz" id="query-player"></div>
+<p class="clip-note">An excerpt from the original field recording. No denoising or synthetic audio.</p>
+</article>
+<article class="sound-panel reference-panel">
+<div class="panel-heading"><h3>Reference recording</h3><span class="small-tag">Known label</span></div>
+<label class="field-label" for="reference-select">Compare with a known condition</label><select disabled="" id="reference-select"></select>
+<div class="audio-viz" id="reference-player"></div>
+<p class="clip-note">Three selected references for exploration. Compare examples with different recorded conditions.</p>
+</article>
+</div>
+<div class="plot-key"><span><i class="colour-key"></i> Mel colour: −80 to 0 dB relative to each clip’s peak</span><span>Both plots share the 0–4 s timeline.</span></div>
+<div class="reveal-row"><div><h3>What does the recording’s label say?</h3><p>Visual resemblance alone is not a diagnosis. Reveal the documented condition after comparing.</p></div><button class="primary" disabled="" id="reveal">Reveal recorded label</button></div>
+<div aria-live="polite" class="reveal-result" hidden="" id="reveal-result"></div>
+<details class="processing"><summary>How to read these plots</summary><p>The waveform shows amplitude over time; the spectrogram shows how energy is distributed across frequency. A brighter patch means stronger energy within that recording, not a higher fault probability. The two colour maps are independently peak-referenced, so brightness is not an absolute loudness comparison.</p><p>The 4-second excerpts use the paper’s segment length. Display features are reconstructed from the recordings: mono, 22,050 Hz, 2,048-point FFT, 512-sample hop and 128 Mel bands. FFT, hop and Mel settings come from the archived preprocessing notebook; the resampling and display colour palette are local choices. These are not recovered model-input images.</p></details>
+</section>
+<section class="exhibit-panel" hidden="" id="method">
+<div class="section-heading"><div><h2>Learn by comparing examples</h2><p>A Siamese network applies the same feature extractor to two inputs, then learns whether the pair is similar.</p></div><span class="small-tag">Method explanation</span></div>
+<div class="method-pair"><div><span>Current query</span><img alt="Mel spectrogram of the selected query" id="method-query"/><strong id="method-query-label"></strong></div><div><span>Current reference</span><img alt="Mel spectrogram of the selected reference" id="method-reference"/><strong id="method-reference-label"></strong></div></div>
+<div aria-label="Method stages" class="step-buttons"><button aria-pressed="true" data-step="0">Represent the sound</button><button aria-pressed="false" data-step="1">Share the feature extractor</button><button aria-pressed="false" data-step="2">Compare the pair</button></div>
+<div aria-live="polite" class="step-detail" id="step-detail"></div>
+<div class="method-note"><h3>Why few-shot?</h3><p>Fault recordings are scarce: a faulty machine may not run long enough to collect much sound. Pairwise learning lets the network learn relationships between examples. The reference selector illustrates this comparison idea; it does not reproduce a validated N-way, K-shot evaluation.</p></div>
+<details><summary>Training and architecture in the paper</summary><p>The paper compares VGG16, VGG19 and ResNet50 subnetworks. In the VGG16 configuration, 224 × 224 RGB spectrogram images pass through shared CNN branches and a 4,096-unit fully connected layer. An L1 feature difference is followed by a dense sigmoid output. Binary cross-entropy supervises pair similarity; this does not reduce the machinery conditions to healthy versus faulty.</p><p>The published method segments audio into 4-second windows with 1-second overlap, splits the framed data 80:20, then applies ADASYN only to the training data. The sounds playable here are original excerpts, not ADASYN samples. Sources: pp. 5–9, Figs. 5–8 and Tables 2–3.</p></details>
+</section>
+<section class="exhibit-panel" hidden="" id="evidence">
+<div class="section-heading"><div><h2>What the study reports</h2><p>Published aggregate results for VGG16 + transfer learning + Mel spectrograms.</p></div><span class="small-tag">Paper results · Table 4</span></div>
+<div class="metric-switch"><button aria-pressed="true" data-split="test">Test set</button><button aria-pressed="false" data-split="unseen">Out-of-sample test</button></div>
+<div aria-live="polite" class="metrics" id="metrics"></div>
+<p class="metric-context">These percentages describe an evaluation set. They are not confidence scores for the recordings in this exhibit. The paper favours this configuration for its generalization; it does not have the highest accuracy in every comparison.</p>
+<div class="evidence-grid"><div><h3>318 recorded files</h3><p>Paper Table 1 and the final local label workbook agree on these counts.</p><div class="distribution" id="distribution"></div></div><div><h3>Where the labels come from</h3><p>Workers collected the field recordings. The paper describes fault evaluation by three experts, with labels confirmed during workshop servicing.</p><p>The final workbook assigns each record to healthy or one of four fault categories. Earlier folder names include combined faults; these are not used as the label authority here.</p><p class="source-note">This curated set is for listening and explanation, not a random test sample or a reproduction of the reported benchmark.</p></div></div>
+<details open=""><summary>What is verified, and what is reconstructed?</summary><dl class="provenance"><dt>Original material</dt><dd>4 selected real recordings from the study folder; 4-second excerpts; labels matched by filename ID to <code>Excavator_Sound_Class_multilabel.xlsx</code>.</dd><dt>Reconstructed display</dt><dd>Waveforms and Mel spectrograms computed from those excerpts. The method panels explain the published architecture, without invented embeddings or scores.</dd><dt>Exhibit scope</dt><dd>An interactive guide to recorded sounds, source labels and published study results. The exhibit explains the method without performing model inference.</dd></dl></details>
+<p class="citation">Zhou, Y., Liang, H., Foo, Z. L., Koh, Y. Z., &amp; Yeoh, J. K. W. (2026). <em>Audio-Based Excavator Preoperational Checks Using Few-Shot Deep Learning.</em> Journal of Construction Engineering and Management, 152(1), 04025212. <a href="https://doi.org/10.1061/JCEMD4.COENG-17031">Read the paper</a>.</p>
+</section>
+<footer class="exhibit-footer">Research exhibit by Yuhan Zhou <span>Real recordings · published research</span></footer>
+</div>
+
+<script src="/assets/excavator-audio/exhibit.js?v=20261211" defer></script>
