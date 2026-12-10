@@ -1,0 +1,8 @@
+/* Shared typography for the seven main profile sections. */
+:where(#main > .archive, #main > .page){font-size:.9rem;line-height:1.7}
+:where(#main) .page__title{font-family:inherit;font-size:1.5rem;font-weight:700;line-height:1.3;margin:0 0 1rem;padding:0;border:0}
+:where(#main > .archive, #main > .page) p,:where(#main > .archive, #main > .page) li{font-size:.9rem;line-height:1.7}
+:where(#main > .archive, #main > .page) h2,:where(#main > .archive, #main > .page) h3{font-family:inherit;font-size:1.15rem;font-weight:600;line-height:1.4;margin:1.8rem 0 .8rem;padding:0;border:0}
+:where(#main > .archive, #main > .page) table{font-size:.85rem;line-height:1.6}
+.research-vision{margin-bottom:1.4rem}.research-vision h2{margin-top:0}
+.research-projects td:first-child{white-space:nowrap}
