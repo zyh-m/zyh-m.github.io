@@ -1,12 +1,26 @@
 ---
 layout: archive
-title: "Teaching"
+title: Teaching
 permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
+<p>My teaching contributions span undergraduate and postgraduate civil engineering and construction management. I contribute to course materials, tutorials, laboratory instruction, project guidance, assessment and student mentoring.</p>
 
-{% for post in site.teaching reversed %}
+<h2>University Teaching</h2>
+{% assign courses = site.teaching | where: "group", "courses" %}
+{% for post in courses %}
   {% include archive-single.html entry=post show_date=false %}
 {% endfor %}
+
+<h2>Student Supervision</h2>
+<p>I supervise undergraduate and MSc research projects and contribute as a PhD co-supervisor. These activities connect research questions, computational methods and practical engineering problems.</p>
+
+<h2>Teaching Development</h2>
+{% assign development = site.teaching | where: "group", "development" %}
+{% for post in development reversed %}
+  {% include archive-single.html entry=post show_date=false %}
+{% endfor %}
+
+<h2>Professional Workshops</h2>
+<p>I have also delivered AI workshops with NUS Enterprise. See <a href="{{ '/talks/' | relative_url }}">Talks and Presentations</a> for details.</p>

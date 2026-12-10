@@ -1,18 +1,18 @@
 ---
 permalink: /
-title: "Biography"
+title: Biography
 author_profile: true
-css: "/assets/css/custom.css"
-redirect_from: 
-  - /about/
-  - /about.html
+css: /assets/css/custom.css
+redirect_from:
+- /about/
+- /about.html
 ---
 
 <div style="background-color: #f5f8ff; padding: 1.2rem 1.5rem; border-left: 5px solid #007acc; margin-bottom: 1.5rem;">
-  <strong>🔬 Research Vision:</strong> My research lies at the intersection of digital construction, human-building interaction, and intelligent sensing, with a focus on scalable and data-driven solutions for the built environment.
+  <strong>🔬 Research Vision:</strong> My research focuses on the digitalisation of the built environment, connecting sensing, building information and engineering knowledge to understand how buildings and infrastructure are used, constructed and managed. My work spans human–building interaction, intelligent monitoring, BIM-based digital twins and automated compliance checking, with an emphasis on linking computational methods to practical engineering questions.
 </div>
 
-I received my B.Eng in Civil Engineering from Hohai University in China (2017), and obtained my Ph.D. in Construction Management from the National University of Singapore (NUS) in 2024. My research centers on the Digitalisation of the Built Environment. The **Intelligent Built Environment Loop** (**Figure 1**) connects sensing and observation, digital representation, reasoning and interpretation, and evaluation and decision support.
+I received my B.Eng. in Civil Engineering from Hohai University in 2017 and my Ph.D. in Construction Management from the National University of Singapore in 2024. My doctoral research examined how building features relate to occupants’ movement. My postdoctoral work spans smart infrastructure monitoring, integrated robotic construction and BIM-based digital twins. Across these projects, I connect sensing and spatial data with engineering computation, system design and visualisation, working with academic, industry and government partners to support practical construction and infrastructure decisions.
 
 <div style="border: 1px solid #ddd; padding: 1rem; margin: 2rem 0; border-radius: 6px;">
   <p style="text-align: center; font-weight: bold;">Intelligent Built Environment Loop</p>
@@ -22,51 +22,45 @@ I received my B.Eng in Civil Engineering from Hohai University in China (2017), 
   <p style="text-align: center; font-style: italic; margin-top: 0.5rem;">Figure 1. Intelligent Built Environment Loop</p>
 </div>
 
+The **Intelligent Built Environment Loop** connects four complementary capabilities: **Sense & Observe**, **Represent & Connect**, **Reason & Interpret**, and **Evaluate & Inform**. Together, they link observations of people, spaces and assets with digital representations, engineering knowledge and decision support. The selected directions shown in the figure highlight major strands of my work; individual studies can span multiple directions, and my broader interests continue to develop.
+
 ---
 
 ### 🧪 Research Focus
 
-#### a) Human-Building Interactions
-- Developed sensor-to-dashboard applications integrating data analytics and ML to optimize occupant behavior and building performance.  
-- Utilized IoT systems for real-time monitoring and decision-making in smart facilities.
+| Research Focus | Questions & Approaches |
+|---|---|
+| **Human–Building Interactions** | I investigate relationships between building form and occupant movement using sensing data and computational analysis. This work connects observations of spatial use with questions about building design and human–building interaction. |
+| **Smart Sensing Technology** | I study how fibre-optic, acoustic and other sensing data can be combined with analytical and machine-learning methods to understand occupant activity and monitor equipment and infrastructure. |
+| **BIM & Digital Twins** | My current work connects BIM-based digital twins with survey data, engineering computation and visualisation for construction monitoring and decision support, including bridge construction. |
+| **Automated Code Compliance Checking** | I investigate how engineering knowledge can be represented, shared and applied in automated compliance checking. My work includes conceptual graphs, rule-based reasoning and BIM validation. |
 
-[Explore the campus and building movement study]({{ '/portfolio/portfolio-3/' | relative_url }})
-
-#### b) Smart Sensing Technology
-- Deployed fiber-optic and IoT-based sensing for automated data collection and lifecycle analysis.  
-- Integrated structured/unstructured data to enhance real-time visualization and digital workflows.
-
-#### c) Building Information Modeling (BIM)
-- Developed AI-based automation for BIM workflows, enabling seamless model coordination and team collaboration.  
-- Applied optimization for improved design coordination and decision-making.
-
-#### d) Automated Code Compliance Checking (ACCC)
-- Leveraged deep learning and conceptual graphs to automate regulatory verification.  
-- Contributed to efficient, accurate, and transparent digital compliance workflows.
+[Explore the movement study]({{ '/portfolio/portfolio-3/' | relative_url }}) · [Explore DAS sensing]({{ '/portfolio/portfolio-2/' | relative_url }}) · [Explore conceptual graphs]({{ '/portfolio/portfolio-1/' | relative_url }})
 
 ---
 
 ### 🎯 Research Interests
 
-<section style="background: #f9f9f9; padding: 1rem 2rem; border-radius: 8px;">
-<ul>
-  <li>Digital Built Environment</li>
-  <li>Smart Sensing & Data Integration</li>
-  <li>Building Information Modeling (BIM)</li>
-  <li>Human-Building Interaction</li>
-  <li>Automated Code Compliance</li>
-</ul>
-</section>
+My broader interests include human–building interaction, intelligent sensing, digital twins, engineering knowledge representation, computational design, and automation in the built environment. These interests connect across design, construction and use, with individual studies addressing different parts of the research framework.
+
+- Human–Building Interaction
+- Intelligent Sensing & Monitoring
+- BIM & Digital Twins
+- Engineering Knowledge Representation
+- Automated Compliance Checking
+- Computational Design & Validation
+- Construction Automation
 
 ---
 
 ### 🧩 Research Projects
 
-| Title                            | Year        | Role     |
-|----------------------------------|-------------|----------|
-| Smart Management Solutions in Coastal Protection and Flood Management Programme (CFRP)           |   2024 - Present  |  Contributor|
-| Integrated BIM Inspection System (IBIS)           |  2025   |    AI Leader     |
-
+| Project | Contribution |
+|---|---|
+| Intelligent Geometry Monitoring and Control of Balanced Cantilever Construction via Mobile Robotic Surveying System & BIM-Based Digital Twin | Lead BIM-based digital-twin development, connecting survey data, engineering computation and visualisation for bridge construction. |
+| Pegasus — An Integrated Robotic Fit-Out System | Contribute to system conceptualisation and interdisciplinary coordination, connecting spatial data, operational constraints and user requirements. |
+| Smart Management Solutions in Coastal Protection and Flood Management Programme (CFRP) | Lead technical scoping and contribute to research and proposal development for smart coastal infrastructure monitoring. |
+| Integrated BIM Inspection System (IBIS) | Develop rule-based BIM validation and support technology translation for automated compliance checking. |
 
 ---
 
