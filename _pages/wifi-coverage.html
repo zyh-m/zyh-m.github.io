@@ -1,0 +1,85 @@
+---
+layout: wifi-exhibit
+title: "Same distance. Different walls."
+permalink: /portfolio/wifi-coverage/
+author_profile: true
+profile_layout: true
+excerpt: "Explore a residential floor plan and how distance and walls enter a Wi-Fi path-loss model."
+---
+<link rel="stylesheet" href="{{ '/assets/wifi/exhibit.css' | relative_url }}?v=20261211">
+<div class="wifi-exhibit">
+<a class="back-link" href="https://zyh-m.github.io/portfolio/">← Portfolio</a>
+<div class="eyebrow">RESEARCH EXPLORER <span>2.4 GHz · Singapore homes</span></div>
+<h1 class="page__title">Same distance. Different walls.</h1>
+<p class="lede">Why can Wi-Fi differ across a home? Start with a published floor plan, then explore how distance and walls enter a residential path-loss model.</p>
+<div class="context-line"><span>Teo · Zhou · Yeoh</span><span>32 surveyed homes</span><a href="https://doi.org/10.1108/SASBE-05-2023-0131">Read the paper ↗</a></div>
+<section aria-labelledby="plan-heading" class="explorer-section">
+<div class="section-heading"><div><span class="step">01 / THE PUBLISHED PLAN</span><h2 id="plan-heading">Choose a location. Compare an equal distance.</h2></div><button class="quiet" id="reset-plan">Reset</button></div>
+<p class="section-intro">The router is fixed at D9. Select a marked grid point; its partner lies the same distance away, on the other side of the bedroom partition.</p>
+<div class="plan-workspace">
+<div class="plan-panel">
+<div class="panel-top"><span>Residential layout · Figure 5</span><label class="source-toggle"><input id="source-overlay" type="checkbox"/> Published plan</label></div>
+<div class="floorplan-wrap">
+<svg aria-label="Floor plan with six selectable grid locations and a fixed router at D9" id="floorplan" role="group" viewbox="0 0 520 560">
+<defs><pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40" x="80" y="60"><path d="M40 0H0V40" fill="none" stroke="#dae4e7" stroke-width=".75"></path></pattern></defs>
+<g id="traced-plan">
+<path d="M80 204H176V65H264V40H362V74H384V520H205V480H80Z" fill="#f8faf8"></path>
+<path d="M80 312H208V480H80Z" fill="#edf4ed"></path><path d="M208 320H384V520H208Z" fill="#f4f0e8"></path>
+<rect fill="url(#grid)" height="480" width="320" x="80" y="40"></rect>
+<g fill="none" stroke="#53635c" stroke-linecap="square" stroke-width="4">
+<path d="M80 204H176V65H264V40H362V74H384V520H240 M202 520V480H80V204"></path>
+<path d="M176 144H244 M264 65V276 M176 204H244 M264 204V276"></path>
+<path d="M80 312H178 M226 312H264 M208 351V480"></path>
+<path d="M312 276H384 M312 276V312H384"></path>
+</g>
+<g fill="none" stroke="#9baa9f" stroke-width="1.2"><path d="M178 312A39 39 0 0 0 217 351L217 312 M202 480A40 40 0 0 1 242 520 M244 204A20 20 0 0 0 264 184"></path></g>
+<g class="room-label"><text x="174" y="264">MAIN BEDROOM</text><text x="146" y="472">BEDROOM</text><text x="296" y="482">LIVING ROOM</text><text x="320" y="214">KITCHEN / DINING</text><text x="216" y="116">BATH 2</text><text x="216" y="177">BATH 1</text><text x="347" y="299">STORE</text></g>
+<g class="grid-label" id="grid-labels"></g>
+</g>
+<image aria-hidden="true" height="641" href="{{ '/assets/wifi/figure-5.png' | relative_url }}" id="original-plan" opacity="0" width="443" x="31" y="-25.5"/>
+<g id="paths"></g><g id="point-markers"></g>
+<g class="router-marker"><rect height="16" rx="3" width="16" x="192" y="372"></rect><path d="M196 376L204 384M204 376L196 384" stroke="white" stroke-width="1.6"></path><text x="200" y="341">Router · D9</text></g>
+</svg>
+</div>
+<div class="plan-legend"><span><i class="legend-selected"></i> Selected</span><span><i class="legend-pair"></i> Equal-distance partner</span><span>Grid spacing: 1 m</span></div>
+</div>
+<div class="reading-panel">
+<div aria-label="Select a grid point" class="point-buttons" id="point-buttons"></div>
+<div aria-atomic="true" aria-live="polite" id="point-reading"></div>
+
+</div>
+</div>
+<p class="caption">Figure 5 · selected locations on the 1 m grid. Toggle “Published plan” to compare with the original drawing.</p>
+</section>
+<section aria-labelledby="model-heading" class="explorer-section model-section">
+<div class="section-heading"><div><span class="step">02 / DISTANCE &amp; WALL EFFECTS</span><h2 id="model-heading">What changes when the wall count changes?</h2></div></div>
+<p class="section-intro">How much does the modeled path loss change from <strong>2 m and zero walls</strong>? Adjust distance and wall count while keeping the other residential design inputs fixed.</p>
+
+<div class="model-layout">
+<div class="model-controls">
+<label for="distance">Distance <output for="distance" id="distance-value">2.00 m</output></label><input id="distance" max="8" min="1" step="any" type="range" value="2"/><div class="range-ends"><span>1 m</span><span>8 m</span></div>
+<label id="walls-label">Walls on the direct line</label><div aria-labelledby="walls-label" class="wall-buttons" id="wall-buttons" role="group"></div>
+<button class="use-point" id="use-point">Use selected geometry: F9</button>
+<button class="quiet" id="reset-model">Reset experiment</button>
+
+</div>
+<div class="model-output">
+<div aria-atomic="true" aria-live="polite" class="result-cards"><div><span>Distance-only baseline</span><strong id="baseline-value">0.00 <small>dB</small></strong><small>Eq. 5 · change from reference</small></div><div class="result-design"><span>Nonlinear distance + wall terms</span><strong id="design-value">+4.93 <small>dB</small></strong><small>Table 11 · change from reference</small></div></div>
+<svg aria-label="Conditional path-loss change against distance" id="model-chart" role="img" viewbox="0 0 560 220"></svg>
+<div class="chart-legend"><span><i class="baseline-line"></i> Distance only</span><span><i class="design-line"></i> Nonlinear terms</span></div>
+<p aria-live="polite" class="model-explanation" id="model-explanation"></p>
+</div>
+</div>
+<details class="formula-details"><summary>How the comparison is calculated</summary><div class="formula-grid"><div><h3>Distance-only baseline · Eq. 5</h3><code>ΔPL = 32.179 × log₁₀(d / 2)</code><p>d is distance in metres. The intercept cancels when comparing against the 2 m reference.</p></div><div><h3>Nonlinear terms · Table 11, row 2</h3><code>f(d) = −0.73543 L + 32.7512 L² − 16.4516 L³<br/>g(w) = 5.07524 w − 0.142157 w²<br/>ΔPL = f(d) − f(2) + g(w), L = log₁₀(d)</code><p>w is the wall count. With the remaining inputs held fixed, their terms cancel in this comparison. Positive values mean greater loss; differences are expressed in dB.</p></div></div></details>
+</section>
+<section aria-labelledby="evidence-heading" class="explorer-section evidence-section">
+<span class="step">03 / BACK TO THE RESEARCH</span><h2 id="evidence-heading">Building design belongs in the model.</h2>
+<div class="research-findings"><p><strong>Geometry matters.</strong> The study used 2.4 GHz surveys of 32 Singapore homes, including HDB flats, condominiums and apartments. Its 1 m grid supported a study of distance, walls and residential design factors.</p><p><strong>Accuracy and interpretability differ.</strong> The regression tree reported the lowest test RMSE, 7.53. The authors nevertheless recommended the nonlinear model for its explicit mathematical relationship to design factors; its reported test RMSE was 9.17.</p></div>
+<div class="table-scroll"><table><caption>Model results reported in the paper</caption><thead><tr><th>Model</th><th>Reported RMSE</th><th>Context</th></tr></thead><tbody><tr><td>Distance-only, Table 9</td><td>11.20</td><td>Large-house modeling comparison</td></tr><tr><td>Linear, Table 9 · all inputs / log(d)</td><td>9.57</td><td>Large-house modeling comparison</td></tr><tr><td>Nonlinear, Table 11 · row 2</td><td>9.01</td><td>Model-form comparison</td></tr><tr><td>Nonlinear · held-out test</td><td>9.17</td><td>455 test samples; 1,820 training samples</td></tr><tr><td>Regression tree · held-out test</td><td>7.53</td><td>Entire-dataset split; depth 7 selected via 5-fold CV</td></tr></tbody></table></div>
+
+
+<p class="citation">Spencer Li Ern Teo, Yuhan Zhou &amp; Justin Ker-Wei Yeoh. <em>Indoor WiFi path loss model to estimate indoor network coverage considering residential design.</em> Smart and Sustainable Built Environment. <a href="https://doi.org/10.1108/SASBE-05-2023-0131">DOI: 10.1108/SASBE-05-2023-0131</a>. Sources: §3.3–3.4, Figure 5, Eq. 5, Tables 9 &amp; 11, §5.1–5.2.</p>
+</section>
+</div>
+
+<script type="module" src="{{ '/assets/wifi/app.js' | relative_url }}?v=20261211"></script>
