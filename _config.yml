@@ -12,7 +12,7 @@ site_theme               : "default"
 title                    : "Yuhan Zhou"
 title_separator          : "-"
 name                     : "Yuhan Zhou"
-description              : "Zhou Yuhan, NUS, Digital Built Environment, BIM, Smart Sensing, NUS Researcher"
+description              : "Yuhan Zhou, Research Fellow, SIT and NUS. Digital built environment, intelligent sensing, BIM and digital twins, and engineering knowledge."
 url                      : https://zyh-m.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "zyh-m.github.io"
@@ -29,9 +29,13 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Research Fellow"
   location         : "Singapore"
-  employer         : "National University of Singapore"
+  employer         : "SIT | NUS"
+  affiliations     :
+    - "Singapore Institute of Technology"
+    - "National University of Singapore"
   uri              : # URL
-  email            : "zhouyuhan@u.nus.edu" 
+  email            : "zhouyuhan@u.nus.edu"
+  personal_email   : "zhouyuhannj@gmail.com"
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
@@ -80,7 +84,7 @@ author:
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
   books:
-    title: 'Books'
+    title: 'Book Chapters'
   manuscripts:
     title: 'Journal Articles'    
   conferences:
