@@ -12,12 +12,14 @@ redirect_from:
   <strong>🔬 Research Vision:</strong> My research lies at the intersection of digital construction, human-building interaction, and intelligent sensing, with a focus on scalable and data-driven solutions for the built environment.
 </div>
 
-I received my B.Eng in Civil Engineering from Hohai University in China (2017), and obtained my Ph.D. in Construction Management from the National University of Singapore (NUS) in 2024. My research centers on the Digitalization of the Built Environment, structured within a 3Ps framework (**Figure 1**): **Process** (Building Information Modeling - BIM), **People** (human-built environment interactions), and **Product** (robotics and automation).
+I received my B.Eng in Civil Engineering from Hohai University in China (2017), and obtained my Ph.D. in Construction Management from the National University of Singapore (NUS) in 2024. My research centers on the Digitalisation of the Built Environment. The **Intelligent Built Environment Loop** (**Figure 1**) connects sensing and observation, digital representation, reasoning and interpretation, and evaluation and decision support.
 
 <div style="border: 1px solid #ddd; padding: 1rem; margin: 2rem 0; border-radius: 6px;">
-  <p style="text-align: center; font-weight: bold;">3Ps Framework of Digitalization</p>
-  <img src="https://github.com/user-attachments/assets/f52ff5d1-6aa5-4533-b5ae-f196ed6599e2" width="500" style="display: block; margin: 0 auto;" />
-  <p style="text-align: center; font-style: italic; margin-top: 0.5rem;">Figure 1. Process – People – Product</p>
+  <p style="text-align: center; font-weight: bold;">Intelligent Built Environment Loop</p>
+  <a href="{{ '/images/intelligent-built-environment-loop.png' | relative_url }}" target="_blank" rel="noopener" aria-label="Open the research framework at full size">
+    <img src="{{ '/images/intelligent-built-environment-loop.png' | relative_url }}" width="1536" height="1024" alt="Intelligent Built Environment Loop: Sense and Observe, Represent and Connect, Reason and Interpret, and Evaluate and Inform, linking People, Spaces and Assets. Selected directions are Human–Building Interaction, Intelligent Sensing and Digital Twins, and Engineering Knowledge and Automation." style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" />
+  </a>
+  <p style="text-align: center; font-style: italic; margin-top: 0.5rem;">Figure 1. Intelligent Built Environment Loop</p>
 </div>
 
 ---
