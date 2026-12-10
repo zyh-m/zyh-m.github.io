@@ -3,10 +3,11 @@ layout: archive
 title: Talks and presentations
 permalink: /talks/
 author_profile: true
+profile_layout: true
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/research-lists.css' | relative_url }}">
-<p class="research-list__intro">Invited talks, professional workshops and conference presentations. Thumbnails show presentation figures or related research illustrations.</p>
+<link rel="stylesheet" href="{{ '/assets/css/research-lists.css' | relative_url }}?v=20261211b">
+<p class="research-list__intro">Invited talks, professional workshops and conference presentations. Images are included where they appeared on the original talk page.</p>
 <div class="research-list">
 {% for post in site.talks reversed %}
 <article class="research-list__row">
@@ -15,7 +16,9 @@ author_profile: true
     <p class="research-list__meta">{{ post.type }} · {{ post.venue }}<br>{% if post.date_precision == 'month' %}{{ post.date | date: '%B %Y' }}{% else %}{{ post.date | date: '%d %B %Y' }}{% endif %}{% if post.location %} · {{ post.location }}{% endif %}</p>
     <p class="research-list__links"><a href="{{ post.url | relative_url }}">View talk</a></p>
   </div>
+  {% if post.thumbnail %}
   <a class="research-list__image" href="{{ post.url | relative_url }}" aria-label="View {{ post.title | escape }}"><img src="{{ post.thumbnail | relative_url }}" alt="{{ post.thumbnail_alt | escape }}" width="320" height="220" loading="lazy"></a>
+  {% else %}<span class="research-list__image-space" aria-hidden="true"></span>{% endif %}
 </article>
 {% endfor %}
 </div>

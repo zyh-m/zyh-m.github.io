@@ -1,15 +1,18 @@
 ---
+layout: archive
 permalink: /
 title: Biography
 author_profile: true
+profile_layout: true
 css: /assets/css/custom.css
 redirect_from:
 - /about/
 - /about.html
 ---
 
-<div style="background-color: #f5f8ff; padding: 1.2rem 1.5rem; border-left: 5px solid #007acc; margin-bottom: 1.5rem;">
-  <strong>🔬 Research Vision:</strong> My research focuses on the digitalisation of the built environment, connecting sensing, building information and engineering knowledge to understand how buildings and infrastructure are used, constructed and managed. My work spans human–building interaction, intelligent monitoring, BIM-based digital twins and automated compliance checking, with an emphasis on linking computational methods to practical engineering questions.
+<div class="research-vision">
+  <h2>Research Vision</h2>
+  <p>My research focuses on the digitalisation of the built environment, connecting sensing, building information and engineering knowledge to understand how buildings and infrastructure are used, constructed and managed. My work spans human–building interaction, intelligent monitoring, BIM-based digital twins and automated compliance checking, with an emphasis on linking computational methods to practical engineering questions.</p>
 </div>
 
 I received my B.Eng. in Civil Engineering from Hohai University in 2017 and my Ph.D. in Construction Management from the National University of Singapore in 2024. My doctoral research examined how building features relate to occupants’ movement. My postdoctoral work spans smart infrastructure monitoring, integrated robotic construction and BIM-based digital twins. Across these projects, I connect sensing and spatial data with engineering computation, system design and visualisation, working with academic, industry and government partners to support practical construction and infrastructure decisions.
@@ -55,12 +58,12 @@ My broader interests include human–building interaction, intelligent sensing, 
 
 ### 🧩 Research Projects
 
-| Project | Contribution |
-|---|---|
-| Intelligent Geometry Monitoring and Control of Balanced Cantilever Construction via Mobile Robotic Surveying System & BIM-Based Digital Twin | Lead BIM-based digital-twin development, connecting survey data, engineering computation and visualisation for bridge construction. |
-| Pegasus — An Integrated Robotic Fit-Out System | Contribute to system conceptualisation and interdisciplinary coordination, connecting spatial data, operational constraints and user requirements. |
-| Smart Management Solutions in Coastal Protection and Flood Management Programme (CFRP) | Lead technical scoping and contribute to research and proposal development for smart coastal infrastructure monitoring. |
-| Integrated BIM Inspection System (IBIS) | Develop rule-based BIM validation and support technology translation for automated compliance checking. |
+| Year | Project | Contribution |
+|---|---|---|
+| 2026–Present | Intelligent Geometry Monitoring and Control of Balanced Cantilever Construction via Mobile Robotic Surveying System & BIM-Based Digital Twin | Lead BIM-based digital-twin development, connecting survey data, engineering computation and visualisation for bridge construction. |
+| 2026 | Pegasus — An Integrated Robotic Fit-Out System | Contribute to system conceptualisation and interdisciplinary coordination, connecting spatial data, operational constraints and user requirements. |
+| 2023–2025 | Smart Management Solutions in Coastal Protection and Flood Management Programme (CFRP) | Lead technical scoping and contribute to research and proposal development for smart coastal infrastructure monitoring. |
+| 2021–Present | Integrated BIM Inspection System (IBIS) | Develop rule-based BIM validation and support technology translation for automated compliance checking. |
 
 ---
 

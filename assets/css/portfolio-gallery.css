@@ -1,0 +1,30 @@
+/* Gallery content inherits the website navigation, sidebar, colours and type. */
+.portfolio-collection{--portfolio-line:var(--global-border-color,#d8dedb);color:inherit;font:inherit}
+.portfolio-collection *{box-sizing:border-box}
+.portfolio-collection .portfolio-intro{font-size:.9rem;line-height:1.7;margin:0 0 1.25rem}
+.portfolio-collection .tools{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;margin:1.25rem 0;padding-top:1rem;border-top:1px solid var(--portfolio-line)}
+.portfolio-collection .filters,.portfolio-collection .view{display:flex;gap:.4rem;flex-wrap:wrap}
+.portfolio-collection button{font:inherit;font-size:.75rem;line-height:1.4;padding:.45rem .7rem;border:1px solid var(--portfolio-line);border-radius:5px;color:inherit;background:transparent;cursor:pointer}
+.portfolio-collection button[aria-pressed=true]{border-color:currentColor;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.portfolio-collection .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.portfolio-collection .card{min-width:0;border:1px solid var(--portfolio-line);border-radius:7px;overflow:hidden;background:transparent}
+.portfolio-collection .card>a{display:block;text-decoration:none;color:inherit;height:100%}
+.portfolio-collection .visual{height:190px;position:relative;display:flex;align-items:center;justify-content:center;background:#fff;padding:14px;border-bottom:1px solid var(--portfolio-line)}
+.portfolio-collection .visual img{width:100%;height:100%;object-fit:contain;margin:0}
+.portfolio-collection .label{position:absolute;top:.5rem;left:.5rem;font-size:.65rem;border:1px solid #d8dedb;border-radius:4px;background:#fff;color:#333;padding:.15rem .4rem}
+.portfolio-collection .card-body{padding:1rem}
+.portfolio-collection .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.portfolio-collection .tags span{font-size:.65rem;line-height:1.5;padding:.15rem .4rem;border:1px solid var(--portfolio-line);border-radius:3px}
+.portfolio-collection .card h2{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.45;letter-spacing:0;margin:0 0 .6rem;padding:0;border:0}
+.portfolio-collection .card p{font-size:.85rem;line-height:1.65;margin:0 0 .8rem}
+.portfolio-collection .card-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;font-size:.75rem}
+.portfolio-collection .card small{font-size:.7rem;opacity:.8}
+.portfolio-collection .gallery.list{grid-template-columns:1fr}
+.portfolio-collection .gallery.list .card>a{display:grid;grid-template-columns:32% minmax(0,1fr)}
+.portfolio-collection .gallery.list .visual{height:100%;min-height:180px;border-bottom:0;border-right:1px solid var(--portfolio-line)}
+.portfolio-collection .card[hidden]{display:none!important}
+.portfolio-collection .collection-note{border-top:1px solid var(--portfolio-line);padding-top:1rem;margin-top:1.5rem}
+.portfolio-collection .collection-note p,.portfolio-collection .collection-note a,.portfolio-collection .count{font-size:.8rem;line-height:1.7}
+.portfolio-collection :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:600px){.portfolio-collection .gallery{grid-template-columns:1fr}.portfolio-collection .gallery.list .card>a{grid-template-columns:1fr}.portfolio-collection .gallery.list .visual{height:190px;border-right:0;border-bottom:1px solid var(--portfolio-line)}}
+@media(prefers-reduced-motion:no-preference){.portfolio-collection .card{transition:transform .16s}.portfolio-collection .card:hover{transform:translateY(-2px)}}
